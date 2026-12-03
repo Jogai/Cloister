@@ -1,5 +1,5 @@
 # Stage 1: Builder - Prepare all artifacts
-FROM cgr.dev/chainguard/node:latest-dev@sha256:c29ceec5977bc1a11e164ce1799c7295d77055591b136c77ae22eacb840d8825 AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:de66670ca3198c8b0c99821e4b04cd766a522648dd88aa386092076d7fb51ab5 AS builder
 
 USER root
 
@@ -20,7 +20,7 @@ ARG VFOX_VERSION=1.1.0
 ARG ZELLIJ_VERSION=0.46.1
 
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
-ARG LAZYGIT_VERSION=0.66.3
+ARG LAZYGIT_VERSION=0.67.0
 
 # renovate: datasource=github-releases depName=fish-shell/fish-shell
 ARG FISH_VERSION=4.9.3
@@ -29,10 +29,10 @@ ARG FISH_VERSION=4.9.3
 ARG ASTGREP_VERSION=0.51.3
 
 # renovate: datasource=github-releases depName=rtk-ai/rtk
-ARG RTK_VERSION=1.2.1
+ARG RTK_VERSION=1.3.0
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.332
+ARG CLAUDE_CODE_VERSION=2.1.335
 
 # renovate: datasource=npm depName=typescript
 ARG TYPESCRIPT_VERSION=7.0.2
@@ -60,7 +60,7 @@ RUN npm install -g \
     && npm cache clean --force
 
 # Stage 2: Final - Runtime image
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:b093dbbd7963c765325ecdf866d42915f5327e135569f9dae9c77cac63559bf2 AS final
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:43543ac0088cb17d2d690ee9a837bbabbdf4a7ca688789514390ef5839cb4401 AS final
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
