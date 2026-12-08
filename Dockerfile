@@ -14,7 +14,7 @@ RUN apk add --no-cache \
     xz
 
 # renovate: datasource=github-releases depName=version-fox/vfox
-ARG VFOX_VERSION=1.1.0
+ARG VFOX_VERSION=1.1.1
 
 # renovate: datasource=github-releases depName=zellij-org/zellij
 ARG ZELLIJ_VERSION=0.46.1
