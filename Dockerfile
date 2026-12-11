@@ -60,7 +60,7 @@ RUN npm install -g \
     && npm cache clean --force
 
 # Stage 2: Final - Runtime image
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:5a81133c178ad30d16e45cf046d3ae4f28ca050d2858cdee8dd2a7b4cc83024e AS final
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:edc1cbef5044ece3f59957f8d62341d41057aee9841199f13fc812fcdd1d5bd9 AS final
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
