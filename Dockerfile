@@ -26,7 +26,7 @@ ARG LAZYGIT_VERSION=0.68.0
 ARG FISH_VERSION=4.9.3
 
 # renovate: datasource=github-releases depName=ast-grep/ast-grep
-ARG ASTGREP_VERSION=0.51.3
+ARG ASTGREP_VERSION=0.51.4
 
 # renovate: datasource=github-releases depName=rtk-ai/rtk
 ARG RTK_VERSION=1.3.0
