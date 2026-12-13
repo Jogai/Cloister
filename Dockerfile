@@ -20,7 +20,7 @@ ARG VFOX_VERSION=1.1.1
 ARG ZELLIJ_VERSION=0.46.1
 
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
-ARG LAZYGIT_VERSION=0.67.0
+ARG LAZYGIT_VERSION=0.68.0
 
 # renovate: datasource=github-releases depName=fish-shell/fish-shell
 ARG FISH_VERSION=4.9.3
