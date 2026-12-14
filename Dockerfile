@@ -1,5 +1,5 @@
 # Stage 1: Builder - Prepare all artifacts
-FROM cgr.dev/chainguard/node:latest-dev@sha256:bba4022cf28bf11aba10a9eba3c75a19ecfa1409fd564bba53dbdf7887cd693d AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:aba59c6734160d53647232110f4805549f3163434e21fa5b6ecda9a022f4f987 AS builder
 
 USER root
 
