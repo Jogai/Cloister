@@ -32,10 +32,10 @@ ARG ASTGREP_VERSION=0.51.4
 ARG RTK_VERSION=1.4.0
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.351
+ARG CLAUDE_CODE_VERSION=2.1.352
 
 # renovate: datasource=npm depName=typescript
-ARG TYPESCRIPT_VERSION=7.0.2
+ARG TYPESCRIPT_VERSION=7.1.2
 # renovate: datasource=npm depName=ts-node
 ARG TS_NODE_VERSION=10.9.2
 
