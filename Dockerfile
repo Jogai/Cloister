@@ -137,6 +137,7 @@ WORKDIR /home/monk
 RUN mkdir -p /home/monk/.config/fish/conf.d && \
     mkdir -p /home/monk/.config/fish/functions && \
     mkdir -p /home/monk/.config/fish/completions && \
+    mkdir -p /home/monk/.config/zellij && \
     mkdir -p /home/monk/.local/share/fish/generated_completions && \
     mkdir -p /home/monk/.local/bin && \
     mkdir -p /home/monk/.cache && \
@@ -158,6 +159,9 @@ COPY scripts/cloister-banner scripts/cloister-start /home/monk/.local/bin/
 # Configure fish and zsh shells
 COPY config/config.fish /home/monk/.config/fish/config.fish
 COPY config/zshrc /home/monk/.zshrc
+
+# Configure zellij (hotkeys, theme, no first-run popups); owned by monk so its settings screen can save changes
+COPY --chown=monk:monk config/zellij.kdl /home/monk/.config/zellij/config.kdl
 
 # Create npm global directory for user installations
 RUN mkdir -p /home/monk/.npm-global

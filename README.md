@@ -72,6 +72,14 @@ docker run -it --rm \
 docker run -it --rm -v $(pwd):/workspace ghcr.io/jogai/cloister:latest ts-node app.ts
 ```
 
+### Zellij defaults
+
+Zellij starts with the `dracula` theme and the `unlock-first` hotkeys: press `Ctrl+g` first, then e.g. `p` for panes or `t` for tabs. To use your own config, add this to the run command:
+
+```bash
+-v ~/.config/zellij:/home/monk/.config/zellij
+```
+
 ## 🔨 Building Locally
 
 ```bash

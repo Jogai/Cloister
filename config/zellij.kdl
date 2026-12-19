@@ -1,0 +1,12 @@
+// Cloister Zellij Configuration
+// Only overrides; everything else follows zellij's built-in defaults.
+
+// Ctrl+g unlocks zellij's modes, so other Ctrl keys reach Claude Code, fish and lazygit
+keybinds preset="unlock-first" primary="Ctrl" secondary="Alt"
+
+theme "dracula"
+
+// Containers are disposable: skip the first-run popups
+show_setup_screen false
+show_release_notes false
+show_startup_tips false
