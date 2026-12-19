@@ -12,7 +12,7 @@ A Docker image for development environments featuring Python, Node.js, TypeScrip
 - 📦 **git** with git-lfs - Version control
 - 🐚 **Zsh & Fish** - Modern shells with vfox integration
 - 🪟 **Zellij** - Terminal multiplexer
-- 🐍 **Python 3.14** with uv package manager
+- 🐍 **Python 3.15** with uv package manager
 - 💚 **Node.js** with npm
 - 🔷 **TypeScript** with ts-node for direct execution
 - 🦥 **lazygit** - Terminal UI for git
