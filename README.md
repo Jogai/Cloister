@@ -12,7 +12,7 @@ A Docker image for development environments featuring Python, Node.js, TypeScrip
 - 📦 **git** with git-lfs - Version control
 - 🐚 **Zsh & Fish** - Modern shells with vfox integration
 - 🪟 **Zellij** - Terminal multiplexer
-- 🐍 **Python 3.14** with uv package manager
+- 🐍 **Python 3.15** with uv package manager
 - 💚 **Node.js** with npm
 - 🔷 **TypeScript** with ts-node for direct execution
 - 🦥 **lazygit** - Terminal UI for git
@@ -70,6 +70,14 @@ docker run -it --rm \
 ```bash
 # Run TypeScript
 docker run -it --rm -v $(pwd):/workspace ghcr.io/jogai/cloister:latest ts-node app.ts
+```
+
+### Zellij defaults
+
+Zellij starts with the `dracula` theme and the `unlock-first` hotkeys: press `Ctrl+g` first, then e.g. `p` for panes or `t` for tabs. To use your own config, add this to the run command:
+
+```bash
+-v ~/.config/zellij:/home/monk/.config/zellij
 ```
 
 ## 🔨 Building Locally

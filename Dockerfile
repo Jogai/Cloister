@@ -1,5 +1,5 @@
 # Stage 1: Builder - Prepare all artifacts
-FROM cgr.dev/chainguard/node:latest-dev@sha256:0bd913931dd2766fd3768a85fb8dfb1d315fe660789c522a229e5415abaa6c36 AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:44307faa00bb0890a17b55d353330959168808adeec22794117ad61c4e931614 AS builder
 
 USER root
 
@@ -43,6 +43,7 @@ ARG TS_NODE_VERSION=10.9.2
 ARG TARGETARCH
 COPY scripts/install-tools.sh /tmp/install-tools.sh
 RUN TARGETARCH="${TARGETARCH}" \
+    VFOX_VERSION="${VFOX_VERSION}" \
     ZELLIJ_VERSION="${ZELLIJ_VERSION}" \
     LAZYGIT_VERSION="${LAZYGIT_VERSION}" \
     FISH_VERSION="${FISH_VERSION}" \
@@ -60,7 +61,7 @@ RUN npm install -g \
     && npm cache clean --force
 
 # Stage 2: Final - Runtime image
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:e77ac878fd4efce2e1def4c187ce5c96b81ad57ef7a744adb29e668650479e02 AS final
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim@sha256:864fec3566dc96fed76c6cc5aeb3b7d4f508f857b9ab976f418afcc502baafcf AS final
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -137,6 +138,7 @@ WORKDIR /home/monk
 RUN mkdir -p /home/monk/.config/fish/conf.d && \
     mkdir -p /home/monk/.config/fish/functions && \
     mkdir -p /home/monk/.config/fish/completions && \
+    mkdir -p /home/monk/.config/zellij && \
     mkdir -p /home/monk/.local/share/fish/generated_completions && \
     mkdir -p /home/monk/.local/bin && \
     mkdir -p /home/monk/.cache && \
@@ -158,6 +160,9 @@ COPY scripts/cloister-banner scripts/cloister-start /home/monk/.local/bin/
 # Configure fish and zsh shells
 COPY config/config.fish /home/monk/.config/fish/config.fish
 COPY config/zshrc /home/monk/.zshrc
+
+# Configure zellij (hotkeys, theme, no first-run popups); owned by monk so its settings screen can save changes
+COPY --chown=monk:monk config/zellij.kdl /home/monk/.config/zellij/config.kdl
 
 # Create npm global directory for user installations
 RUN mkdir -p /home/monk/.npm-global
