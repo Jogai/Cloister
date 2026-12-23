@@ -17,7 +17,7 @@ RUN apk add --no-cache \
 ARG VFOX_VERSION=1.1.1
 
 # renovate: datasource=github-releases depName=zellij-org/zellij
-ARG ZELLIJ_VERSION=0.46.1
+ARG ZELLIJ_VERSION=0.46.2
 
 # renovate: datasource=github-releases depName=jesseduffield/lazygit
 ARG LAZYGIT_VERSION=0.68.0
